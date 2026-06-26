@@ -14,44 +14,31 @@ The core insight: controlling risk is more valuable than improving signals. A si
 | Ann. Return | +4.1% | +3.7% |
 | Ann. Volatility | 7.2% | 9.1% |
 
-## Architecture
-vol_strategy/
+## Project Structure
 
-├── data/               # Data pipeline (Python)
+| Folder | Language | Purpose |
+|--------|----------|---------|
+| `data/` | Python | Downloads, cleans and validates market data |
+| `cpp_engine/` | C++ | Volatility estimation, position sizing, backtest loop |
+| `strategy/` | Python | Signals, vol scaling, portfolio P&L, metrics, regimes |
+| `analysis/` | Python | Jupyter notebooks and charts |
+| `live/` | Python | Paper trading demo |
 
-│   ├── fetch_data.py   # Downloads & caches via yfinance
+**Key files:**
 
-│   ├── cleaner.py      # Forward-fill, log returns
-
-│   └── validator.py    # Sanity checks
-
-├── cpp_engine/         # C++ computation engine
-
-│   ├── volatility.cpp  # Rolling vol + EWMA estimators
-
-│   ├── position_sizer.cpp  # Vol-target position sizing
-
-│   ├── backtest_engine.cpp # Fast simulation loop
-
-│   └── bindings.cpp    # pybind11 Python/C++ bridge
-
-├── strategy/           # Strategy layer (Python)
-
-│   ├── signals.py      # MA crossover signal
-
-│   ├── vol_scaler.py   # Calls C++ engine
-
-│   ├── portfolio.py    # P&L aggregation
-
-│   ├── metrics.py      # Sharpe, drawdown, Calmar
-
-│   └── regime_detector.py  # Low/Medium/High vol regimes
-
-├── analysis/           # Jupyter notebooks + charts
-
-├── live/               # Paper trading demo
-
-└── main.py             # Entry point
+| File | Purpose |
+|------|---------|
+| `data/fetch_data.py` | Downloads and caches price data via yfinance |
+| `data/cleaner.py` | Forward-fills gaps, computes log returns |
+| `cpp_engine/volatility.cpp` | Rolling and EWMA volatility estimators |
+| `cpp_engine/position_sizer.cpp` | Vol-target position sizing formula |
+| `cpp_engine/backtest_engine.cpp` | High-performance simulation loop |
+| `cpp_engine/bindings.cpp` | pybind11 Python/C++ bridge |
+| `strategy/signals.py` | Moving average crossover signal |
+| `strategy/vol_scaler.py` | Calls C++ engine, returns scaled positions |
+| `strategy/metrics.py` | Sharpe, drawdown, Calmar, win rate |
+| `strategy/regime_detector.py` | Labels Low / Medium / High vol regimes |
+| `main.py` | Entry point — runs the full pipeline |
 ## Strategy Logic
 
 **1. Log returns:**
